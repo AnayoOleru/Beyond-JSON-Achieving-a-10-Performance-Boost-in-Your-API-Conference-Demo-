@@ -1,0 +1,13 @@
+const { encode } = require('cbor-x');
+
+const user = {
+name: 'John',
+age: 25
+};
+
+const buffer = encode(user);
+
+console.log(buffer);
+
+
+// It looks like this: <Buffer a2 64 6e 61 6d 65 64 4a 6f 68 6e 63 61 67 65 18 19>

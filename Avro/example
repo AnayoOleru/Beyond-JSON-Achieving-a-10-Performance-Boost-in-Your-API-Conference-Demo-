@@ -1,0 +1,55 @@
+// Step 1 — Define Schema
+
+const avro = require('avsc');
+
+const UserType = avro.Type.forSchema({
+  type: 'record',
+  name: 'User',
+  fields: [
+    { name: 'name', type: 'string' },
+    { name: 'age', type: 'int' }
+  ]
+});
+
+// Only fields defined in the schema can be serialised making it very strict.
+
+
+// Suppose You Try This
+
+const buffer = UserType.toBuffer({
+  name: 'John',
+  age: 25,
+  email: 'john@gmail.com'
+});
+// Notice: email is NOT in the schema.
+
+
+
+// Step 2 — Serialize
+
+const buffer = UserType.toBuffer({
+  name: 'John',
+  age: 25
+});
+
+// If in the future, we needed email serialised, we add email into the fields, and vola, we can serialise it.
+
+const UserType = avro.Type.forSchema({
+  type: 'record',
+  name: 'User',
+  fields: [
+    { name: 'name', type: 'string' },
+    { name: 'age', type: 'int' },
+  { name: ‘email’, type: 'string' }
+  ],
+});
+
+// This converts the object into: compact binary bytes.
+
+// When you deserialize, Step 3 — Deserialize
+
+const decoded = UserType.fromBuffer(buffer);
+
+console.log(decoded);
+
+// Now it becomes a JavaScript object again.

@@ -1,0 +1,5 @@
+[Client] ⇄ MessagePack ⇄ [Node.js API Gateway] ⇄ Protobuf ⇄ [Internal Microservices]
+
+* External clients used MessagePack via content negotiation.
+* Internal services switched to Protobuf for maximum efficiency.
+* We added clear schemas internally using Protobuf for better contract enforcement

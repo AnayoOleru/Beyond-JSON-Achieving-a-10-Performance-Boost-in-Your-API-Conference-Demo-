@@ -1,0 +1,55 @@
+
+Schema: syntax = "proto3";
+
+message User {
+string name = 1;
+int32 age = 2;
+}
+
+Protobuf schema looks like this: message User {
+  string name = 1;
+  int32 age = 2;
+}
+
+
+
+
+
+const protobuf = require("protobufjs");
+
+async function main() {
+// Load schema
+const root = await protobuf.load("user.proto");
+
+// Get message type
+const User = root.lookupType("User");
+
+// Data object
+const payload = {
+name: "John",
+age: 25
+};
+
+// Serialize -> binary buffer
+const buffer = User.encode(payload).finish();
+
+console.log(buffer);
+
+// Deserialize -> object
+const decoded = User.decode(buffer);
+
+console.log(decoded);
+}
+
+main();
+
+
+
+buffer becomes raw binary data like: <Buffer 0a 04 4a 6f 68 6e 10 19>
+Internally:
+* 0a contains metadata about field 1
+* 4a 6f 68 6e = "John"
+* 10 contains metadata about field 2
+* 19 = 25
+
+The field numbers (1, 2) are encoded compactly in binary instead of sending "name" and "age" repeatedly as text.

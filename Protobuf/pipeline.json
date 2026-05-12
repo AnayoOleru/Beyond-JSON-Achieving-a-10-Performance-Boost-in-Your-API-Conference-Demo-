@@ -1,0 +1,12 @@
+Schema Defined First
+↓
+Object
+↓
+Encode into compact binary
+↓
+Send over network
+↓
+Decode binary
+↓
+Rebuild object
+

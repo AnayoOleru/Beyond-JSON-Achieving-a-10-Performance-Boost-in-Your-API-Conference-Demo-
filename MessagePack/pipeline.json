@@ -1,0 +1,30 @@
+
+#### JSON Pipeline
+
+Object
+↓
+JSON text
+↓
+UTF-8 encoding
+↓
+Network
+↓
+UTF-8 decoding
+↓
+JSON parsing
+↓
+Object
+
+
+
+#### MessagePack Pipeline
+
+Object
+↓
+Compact binary bytes
+↓
+Network
+↓
+Binary decoding
+↓
+Object

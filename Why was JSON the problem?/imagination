@@ -1,0 +1,28 @@
+[
+  {
+ "userId": "45362",
+  "name": "John Doe",
+  "email": "john@example.com",
+  "preferences": {
+    "theme": "dark",
+    "notifications": true
+  },
+  "transactions": [
+    {"id": "T001", "amount": 49.99, "currency": "USD"},
+    {"id": "T002", "amount": 99.99, "currency": "USD"}
+  ]
+  },
+  {
+ "userId": "45362",
+  "name": "John Doe",
+  "email": "john@example.com",
+  "preferences": {
+    "theme": "dark",
+    "notifications": true
+  },
+  "transactions": [
+    {"id": "T001", "amount": 49.99, "currency": "USD"},
+    {"id": "T002", "amount": 99.99, "currency": "USD"}
+  ]
+  }
+]
